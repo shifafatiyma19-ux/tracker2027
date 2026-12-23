@@ -4,67 +4,848 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Command Center</title>
-    <link rel="stylesheet" href="style.css">
+
+    <meta name="theme-color" content="#0d1018">
+
+    <title>Personal Command Center | 2027</title>
+
+    <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 
-<div class="container">
+<div class="app-shell">
 
-    <header>
-        <div>
-            <h1>MY COMMAND CENTER</h1>
-            <p>Build Discipline. Build Skills. Build Independence.</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="#dashboard" data-page="dashboard">
+            <span class="brand-mark">✦</span>
+
+            <span>
+                <strong>MY COMMAND</strong>
+                <small>PERSONAL CENTER</small>
+            </span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav class="nav">
+
+            <button class="nav-link active" data-page="dashboard">
+                <span>⌂</span> Overview
+            </button>
+
+            <button class="nav-link" data-page="university">
+                <span>🎓</span> University
+            </button>
+
+            <button class="nav-link" data-page="deen">
+                <span>☾</span> Deen
+            </button>
+
+            <button class="nav-link" data-page="mindset">
+                <span>✧</span> Mindset
+            </button>
+
+            <button class="nav-link" data-page="skills">
+                <span>⌘</span> Skills & Projects
+            </button>
+
+            <button class="nav-link" data-page="future">
+                <span>↗</span> Independence & Future
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                <span class="gold-dot"></span>
+
+                <div>
+                    <strong>Progress over perfection</strong>
+                    <small>One focused step at a time.</small>
+                </div>
+            </div>
+
+            <button class="nav-link" id="exportBtn">
+                <span>⇩</span> Export my data
+            </button>
+
+            <button class="nav-link" id="resetAllBtn">
+                <span>↺</span> Reset all data
+            </button>
+
         </div>
-        <div id="todayDate">Today's Date</div>
-    </header>
 
-    <section class="welcome">
-        <h2>Welcome Back!</h2>
-        <p>Every small step is progress. Stay consistent.</p>
-    </section>
+    </aside>
 
-    <main class="dashboard">
 
-        <section class="card" id="university">
-            <h2>🎓 University</h2>
-            <p>CGPA Recovery</p>
-            <p>Subjects & Assignments</p>
-            <p>Attendance Tracker</p>
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                ☰
+            </button>
+
+            <div>
+                <div class="eyebrow">YOUR PERSONAL WORKSPACE</div>
+                <div class="top-date" id="todayDate">
+                    Loading date...
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <span class="status-dot"></span>
+                <span>Saved on this device</span>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+
+            <div class="hero">
+
+                <div>
+                    <div class="eyebrow gold">
+                        YOUR 2027 JOURNEY
+                    </div>
+
+                    <h1>
+                        Build a life you can <em>manage.</em>
+                    </h1>
+
+                    <p>
+                        Small actions. Clear priorities.
+                        Consistent progress.
+                    </p>
+                </div>
+
+                <div class="hero-mark">
+                    2027
+                    <span>FOCUS YEAR</span>
+                </div>
+
+            </div>
+
+
+            <div class="welcome-line">
+
+                <div>
+                    <h2 id="greeting">Welcome back.</h2>
+
+                    <p id="dailyQuote">
+                        You don't need a perfect day.
+                        You need a next step.
+                    </p>
+                </div>
+
+                <div class="today-chip" id="todayChip">
+                    TODAY
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="stat-label">CURRENT CGPA</span>
+                    <strong id="dashCgpa">2.31</strong>
+                    <small>Update in University</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">TODAY'S HABITS</span>
+                    <strong id="dashHabits">0/5</strong>
+                    <small>Daily consistency</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">OPEN TASKS</span>
+                    <strong id="dashTasks">0</strong>
+                    <small>Things still to do</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">ACTIVE GOALS</span>
+                    <strong id="dashGoals">0</strong>
+                    <small>Future you are building</small>
+                </article>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="content-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <div class="eyebrow">DAILY SYSTEM</div>
+                            <h3>Today's non-negotiables</h3>
+                        </div>
+
+                        <button class="text-btn" data-goto="deen">
+                            Open tracker ↗
+                        </button>
+
+                    </div>
+
+                    <div id="dashboardHabits" class="mini-habits"></div>
+
+                    <div class="progress-track">
+                        <div id="dashProgressFill" class="progress-fill"></div>
+                    </div>
+
+                    <div class="progress-caption">
+                        <span id="dashProgressText">0% complete</span>
+                        <span>Daily progress</span>
+                    </div>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <div class="eyebrow">NEXT ACTION</div>
+                            <h3>University task list</h3>
+                        </div>
+
+                        <button class="text-btn" data-goto="university">
+                            View all ↗
+                        </button>
+
+                    </div>
+
+                    <div id="dashboardTasks" class="compact-list">
+                        No tasks yet.
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div class="quote-card">
+                <span>✦</span>
+
+                <p>
+                    Discipline is choosing what matters most,
+                    even when motivation is quiet.
+                </p>
+
+                <small>YOUR DAILY REMINDER</small>
+            </div>
+
         </section>
 
-        <section class="card" id="deen">
-            <h2>🌙 Deen</h2>
-            <p>Daily Worship</p>
-            <p>Quran Reading</p>
-            <p>Daily Reflection</p>
+
+        <!-- UNIVERSITY -->
+        <section class="page" id="page-university">
+
+            <div class="page-heading">
+
+                <div class="eyebrow gold">ACADEMIC GROWTH</div>
+
+                <h1>University</h1>
+
+                <p>
+                    Track your CGPA, attendance and semester responsibilities.
+                </p>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <!-- GPA CALCULATOR -->
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <div class="eyebrow">GPA PLANNER</div>
+                            <h3>CGPA projection calculator</h3>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Current CGPA
+                            <input
+                                id="currentCgpa"
+                                type="number"
+                                min="0"
+                                max="4"
+                                step="0.01"
+                                value="2.31">
+                        </label>
+
+                        <label>
+                            Previous credit hours
+                            <input
+                                id="previousCredits"
+                                type="number"
+                                min="0"
+                                step="0.5"
+                                value="34">
+                        </label>
+
+                        <label>
+                            Target semester GPA
+                            <input
+                                id="semesterGpa"
+                                type="number"
+                                min="0"
+                                max="4"
+                                step="0.01"
+                                value="3.50">
+                        </label>
+
+                        <label>
+                            Current semester credits
+                            <input
+                                id="semesterCredits"
+                                type="number"
+                                min="0"
+                                step="0.5"
+                                value="17">
+                        </label>
+
+                    </div>
+
+                    <button class="primary-btn" id="calculateGpa">
+                        Calculate projected CGPA
+                    </button>
+
+                    <div class="result-box">
+
+                        <span>PROJECTED CGPA</span>
+
+                        <strong id="projectedCgpa">—</strong>
+
+                        <small id="gpaMessage">
+                            Enter your confirmed credit hours.
+                        </small>
+
+                    </div>
+
+                    <p class="hint">
+                        Projection only. Use your official transcript
+                        for accurate credit hours.
+                    </p>
+
+                </article>
+
+
+                <!-- ATTENDANCE -->
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <div class="eyebrow">ATTENDANCE</div>
+                            <h3>Attendance calculator</h3>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Classes attended
+                            <input id="classesAttended" type="number" min="0" value="0">
+                        </label>
+
+                        <label>
+                            Total classes held
+                            <input id="classesHeld" type="number" min="0" value="0">
+                        </label>
+
+                        <label>
+                            Required percentage
+                            <input id="requiredAttendance" type="number" min="1" max="100" value="60">
+                        </label>
+
+                    </div>
+
+                    <button class="primary-btn" id="calculateAttendance">
+                        Calculate attendance
+                    </button>
+
+                    <div class="result-box">
+
+                        <span>YOUR ATTENDANCE</span>
+
+                        <strong id="attendanceResult">—</strong>
+
+                        <small id="attendanceMessage">
+                            Enter your class totals.
+                        </small>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- TASK MANAGER -->
+            <article class="panel section-gap">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <div class="eyebrow">SEMESTER ORGANISER</div>
+                        <h3>Subjects, assignments & deadlines</h3>
+                    </div>
+
+                </div>
+
+                <form class="inline-form" id="taskForm">
+
+                    <input
+                        id="taskInput"
+                        required
+                        maxlength="140"
+                        placeholder="e.g. OOP Lab 4 — practise file handling">
+
+                    <select id="taskCategory">
+                        <option>Assignment</option>
+                        <option>Study</option>
+                        <option>Quiz</option>
+                        <option>Lab</option>
+                        <option>Exam</option>
+                    </select>
+
+                    <button class="primary-btn" type="submit">
+                        Add task
+                    </button>
+
+                </form>
+
+                <div id="taskList" class="task-list"></div>
+
+            </article>
+
         </section>
 
-        <section class="card" id="mindset">
-            <h2>🧠 Mindset</h2>
-            <p>Confidence Building</p>
-            <p>Decision Making</p>
-            <p>Daily Journal</p>
+
+        <!-- DEEN -->
+        <section class="page" id="page-deen">
+
+            <div class="page-heading">
+
+                <div class="eyebrow gold">DAILY CONSISTENCY</div>
+
+                <h1>Deen</h1>
+
+                <p>
+                    A gentle tracker for worship, reflection and learning.
+                    Use it as a reminder, not a judgment.
+                </p>
+
+            </div>
+
+            <article class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <div class="eyebrow">TODAY'S CHECKLIST</div>
+                        <h3>Daily Deen habits</h3>
+                    </div>
+
+                    <span class="today-chip" id="deenDate"></span>
+
+                </div>
+
+                <div id="deenHabits" class="habit-list"></div>
+
+                <div class="progress-track">
+                    <div id="deenProgressFill" class="progress-fill"></div>
+                </div>
+
+                <div class="progress-caption">
+
+                    <span id="deenProgressText">0% complete</span>
+
+                    <button class="text-btn" id="resetDeen">
+                        Reset today's checklist
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="panel section-gap">
+
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">REFLECTION</div>
+                        <h3>One thing I'm grateful for</h3>
+                    </div>
+                </div>
+
+                <textarea
+                    id="gratitudeInput"
+                    rows="3"
+                    placeholder="Write a thought, dua, lesson or something you're grateful for...">
+                </textarea>
+
+                <button class="primary-btn" id="saveGratitude">
+                    Save reflection
+                </button>
+
+                <span class="save-note" id="gratitudeStatus"></span>
+
+            </article>
+
         </section>
 
-        <section class="card" id="skills">
-            <h2>💻 Skills</h2>
-            <p>Programming Practice</p>
-            <p>Project Development</p>
-            <p>Learning Tracker</p>
+
+        <!-- MINDSET -->
+        <section class="page" id="page-mindset">
+
+            <div class="page-heading">
+
+                <div class="eyebrow gold">INNER DEVELOPMENT</div>
+
+                <h1>Mindset</h1>
+
+                <p>
+                    Practise self-awareness, confidence and thoughtful decisions.
+                </p>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <article class="panel">
+
+                    <div class="eyebrow">DAILY JOURNAL</div>
+
+                    <h3>Check in with yourself</h3>
+
+                    <label class="stack-label">
+                        What went well today?
+                        <textarea id="journalWin" rows="3"
+                            placeholder="Even a small win counts..."></textarea>
+                    </label>
+
+                    <label class="stack-label">
+                        What did I learn?
+                        <textarea id="journalLearn" rows="3"
+                            placeholder="A lesson, mistake or new idea..."></textarea>
+                    </label>
+
+                    <label class="stack-label">
+                        What is my next step?
+                        <textarea id="journalNext" rows="3"
+                            placeholder="Choose one manageable action..."></textarea>
+                    </label>
+
+                    <button class="primary-btn" id="saveJournal">
+                        Save today's journal
+                    </button>
+
+                    <span class="save-note" id="journalStatus"></span>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <div class="eyebrow">CONFIDENCE PRACTICE</div>
+
+                    <h3>Small courage challenges</h3>
+
+                    <p class="muted">
+                        Choose one action to practise today.
+                    </p>
+
+                    <div id="mindsetChallenges" class="challenge-list"></div>
+
+                </article>
+
+            </div>
+
         </section>
 
-        <section class="card" id="independence">
-            <h2>🚀 Independence & Future</h2>
-            <p>Personal Goals</p>
-            <p>Financial Literacy</p>
-            <p>Business Ideas</p>
+
+        <!-- SKILLS -->
+        <section class="page" id="page-skills">
+
+            <div class="page-heading">
+
+                <div class="eyebrow gold">PRACTICAL DEVELOPMENT</div>
+
+                <h1>Skills & Projects</h1>
+
+                <p>
+                    Turn learning into things you can demonstrate and explain.
+                </p>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <article class="panel">
+
+                    <div class="eyebrow">LEARNING TRACKER</div>
+
+                    <h3>Add a learning session</h3>
+
+                    <form id="skillForm" class="stack-form">
+
+                        <label>
+                            Skill or topic
+                            <input id="skillName" required placeholder="e.g. JavaScript DOM">
+                        </label>
+
+                        <label>
+                            Minutes practised
+                            <input id="skillMinutes" type="number" min="1" max="600" required placeholder="45">
+                        </label>
+
+                        <label>
+                            What did you practise?
+                            <textarea id="skillNote" rows="2"
+                                placeholder="Describe what you built or understood..."></textarea>
+                        </label>
+
+                        <button class="primary-btn" type="submit">
+                            Save learning session
+                        </button>
+
+                    </form>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <div class="eyebrow">TOTAL PRACTICE</div>
+
+                    <h3>Your learning record</h3>
+
+                    <div class="result-box">
+
+                        <span>TOTAL MINUTES</span>
+
+                        <strong id="totalSkillMinutes">0</strong>
+
+                        <small id="totalSkillHours">
+                            0 hours practised
+                        </small>
+
+                    </div>
+
+                    <div id="skillHistory" class="compact-list"></div>
+
+                </article>
+
+            </div>
+
+
+            <article class="panel section-gap">
+
+                <div class="eyebrow">PROJECT PORTFOLIO</div>
+
+                <h3>Projects I'm building</h3>
+
+                <form id="projectForm" class="inline-form">
+
+                    <input
+                        id="projectInput"
+                        required
+                        maxlength="100"
+                        placeholder="e.g. Personal Command Center">
+
+                    <button class="primary-btn" type="submit">
+                        Add project
+                    </button>
+
+                </form>
+
+                <div id="projectList" class="task-list"></div>
+
+            </article>
+
         </section>
+
+
+        <!-- INDEPENDENCE -->
+        <section class="page" id="page-future">
+
+            <div class="page-heading">
+
+                <div class="eyebrow gold">LONG-TERM DIRECTION</div>
+
+                <h1>Independence & Future</h1>
+
+                <p>
+                    Make your ambitions visible, then turn them
+                    into practical next steps.
+                </p>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <!-- GOALS -->
+                <article class="panel">
+
+                    <div class="eyebrow">PERSONAL GOALS</div>
+
+                    <h3>Goals I'm working towards</h3>
+
+                    <form id="goalForm" class="stack-form">
+
+                        <label>
+                            Goal
+                            <input id="goalInput" required maxlength="120"
+                                placeholder="e.g. Build and publish a portfolio">
+                        </label>
+
+                        <label>
+                            Next small step
+                            <input id="goalStep" maxlength="120"
+                                placeholder="e.g. Complete the homepage">
+                        </label>
+
+                        <button class="primary-btn" type="submit">
+                            Add goal
+                        </button>
+
+                    </form>
+
+                    <div id="goalList" class="task-list"></div>
+
+                </article>
+
+
+                <!-- MONEY -->
+                <article class="panel">
+
+                    <div class="eyebrow">MONEY AWARENESS</div>
+
+                    <h3>Simple money log</h3>
+
+                    <p class="muted">
+                        Record savings or spending for awareness.
+                    </p>
+
+                    <form id="moneyForm" class="stack-form">
+
+                        <label>
+                            Description
+                            <input id="moneyDescription" required
+                                placeholder="e.g. Saved pocket money">
+                        </label>
+
+                        <label>
+                            Amount
+                            <input id="moneyAmount" type="number"
+                                min="0.01" step="0.01" required
+                                placeholder="Amount">
+                        </label>
+
+                        <label>
+                            Type
+                            <select id="moneyType">
+                                <option value="saved">Saved</option>
+                                <option value="spent">Spent</option>
+                            </select>
+                        </label>
+
+                        <button class="primary-btn" type="submit">
+                            Add record
+                        </button>
+
+                    </form>
+
+                    <div class="money-summary">
+
+                        <div>
+                            <small>TOTAL SAVED</small>
+                            <strong id="totalSaved">0</strong>
+                        </div>
+
+                        <div>
+                            <small>TOTAL SPENT</small>
+                            <strong id="totalSpent">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div id="moneyHistory" class="compact-list"></div>
+
+                </article>
+
+            </div>
+
+
+            <!-- IDEAS -->
+            <article class="panel section-gap">
+
+                <div class="eyebrow">IDEA PARKING LOT</div>
+
+                <h3>Business & product ideas</h3>
+
+                <form id="ideaForm" class="inline-form">
+
+                    <input
+                        id="ideaInput"
+                        required
+                        maxlength="160"
+                        placeholder="Write an idea before you forget it...">
+
+                    <button class="primary-btn" type="submit">
+                        Save idea
+                    </button>
+
+                </form>
+
+                <div id="ideaList" class="task-list"></div>
+
+            </article>
+
+        </section>
+
+
+        <footer class="footer">
+            PERSONAL COMMAND CENTER
+            <span>•</span>
+            Your data stays in this browser unless you export it.
+        </footer>
 
     </main>
 
 </div>
 
-<script src="script.js"></script>
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- JAVASCRIPT -->
+<script src="./script.js"></script>
+
 </body>
 </html>
