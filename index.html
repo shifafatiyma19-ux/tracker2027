@@ -1,90 +1,70 @@
-html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BSCS Command Center | GPA & Daily Tracker</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Command Center</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
+
+<div class="container">
+
     <header>
-      <div>
-        <h1>BSCS EXECUTIVE COMMAND CENTER</h1>
-        <p>Semester 3 Comeback &amp; Independent Skill Builder</p>
-      </div>
-      <div class="badge" id="todayDate">Daily Focus Mode</div>
+        <div>
+            <h1>MY COMMAND CENTER</h1>
+            <p>Build Discipline. Build Skills. Build Independence.</p>
+        </div>
+        <div id="todayDate">Today's Date</div>
     </header>
 
-    <div class="grid-2">
-      <!-- GPA Recovery Card -->
-      <section class="card">
-        <h2>GPA Recovery Tracker</h2>
-        <div class="gpa-stats">
-          <div class="stat-box">
-            <span>Current CGPA</span>
-            <strong id="currentCgpa">2.31</strong>
-          </div>
-          <div class="stat-box">
-            <span>Sem 3 Target</span>
-            <strong id="targetGpa">3.50</strong>
-          </div>
-          <div class="stat-box">
-            <span>Projected CGPA</span>
-            <strong id="projectedCgpa">2.71</strong>
-          </div>
-        </div>
-        <p class="small-note">Test different Semester 3 GPAs below (based on ~34 past credits + 17 current credits):</p>
-        <div class="calc-row">
-          <input type="number" id="simGpaInput" step="0.01" min="0" max="4" placeholder="Enter target Sem GPA (e.g. 3.60)" />
-          <button id="calcBtn">Calculate</button>
-        </div>
-      </section>
-
-      <!-- Daily 2.5 Hour Non-Negotiables -->
-      <section class="card">
-        <h2>
-          Daily 2.5-Hour Protocol
-          <button class="secondary" id="resetBtn">New Day</button>
-        </h2>
-        <ul class="habit-list" id="habitList">
-          <li class="habit-item" data-index="0">
-            <input type="checkbox" id="h0" />
-            <span><strong>Phone Lockdown:</strong> Placed in another room/drawer before studying</span>
-          </li>
-          <li class="habit-item" data-index="1">
-            <input type="checkbox" id="h1" />
-            <span><strong>GPA Block (90 mins):</strong> Same-day lecture review + lab/assignment work</span>
-          </li>
-          <li class="habit-item" data-index="2">
-            <input type="checkbox" id="h2" />
-            <span><strong>Skill Block (60 mins):</strong> Build HTML/CSS/SQL code (max 15m video)</span>
-          </li>
-          <li class="habit-item" data-index="3">
-            <input type="checkbox" id="h3" />
-            <span><strong>Sessional Rule:</strong> Zero missed quizzes, labs, or attendance today</span>
-          </li>
-        </ul>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progressFill"></div>
-        </div>
-        <p class="small-note" id="progressText">0% completed today</p>
-      </section>
-    </div>
-
-    <!-- Semester 3 Subject & Assignment Watchlist -->
-    <section class="card">
-      <h2>Semester 3 High-Credit Subject &amp; Lab Watchlist</h2>
-      <div class="calc-row" style="margin-bottom: 1rem;">
-        <input type="text" id="taskInput" placeholder="e.g., OOP Lab 4 (4 Cr) - Due Friday" />
-        <button id="addTaskBtn">Add Target</button>
-      </div>
-      <div id="taskList"></div>
+    <section class="welcome">
+        <h2>Welcome Back!</h2>
+        <p>Every small step is progress. Stay consistent.</p>
     </section>
-  </div>
 
-  <script src="script.js"></script>
+    <main class="dashboard">
+
+        <section class="card" id="university">
+            <h2>🎓 University</h2>
+            <p>CGPA Recovery</p>
+            <p>Subjects & Assignments</p>
+            <p>Attendance Tracker</p>
+        </section>
+
+        <section class="card" id="deen">
+            <h2>🌙 Deen</h2>
+            <p>Daily Worship</p>
+            <p>Quran Reading</p>
+            <p>Daily Reflection</p>
+        </section>
+
+        <section class="card" id="mindset">
+            <h2>🧠 Mindset</h2>
+            <p>Confidence Building</p>
+            <p>Decision Making</p>
+            <p>Daily Journal</p>
+        </section>
+
+        <section class="card" id="skills">
+            <h2>💻 Skills</h2>
+            <p>Programming Practice</p>
+            <p>Project Development</p>
+            <p>Learning Tracker</p>
+        </section>
+
+        <section class="card" id="independence">
+            <h2>🚀 Independence & Future</h2>
+            <p>Personal Goals</p>
+            <p>Financial Literacy</p>
+            <p>Business Ideas</p>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-Use code with caution.
