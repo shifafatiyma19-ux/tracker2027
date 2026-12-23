@@ -1,121 +1,135 @@
-javascript
-// 1. Display Current Date
-document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-PK', {
-  weekday: 'short',
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric'
-});
 
-// 2. GPA Projection Calculator
-const calcBtn = document.getElementById('calcBtn');
-const simGpaInput = document.getElementById('simGpaInput');
+/* =====================================
+   PERSONAL COMMAND CENTER
+   JavaScript Functionality
+===================================== */
 
-function calculateCgpa() {
-  const sim = parseFloat(simGpaInput.value);
-  if (isNaN(sim) || sim < 0 || sim > 4) return;
-  const pastPoints = 2.31 * 34;
-  const newCgpa = ((pastPoints + sim * 17) / 51).toFixed(2);
-  document.getElementById('targetGpa').textContent = sim.toFixed(2);
-  document.getElementById('projectedCgpa').textContent = newCgpa;
+// 1. DISPLAY CURRENT DATE
+
+function displayDate() {
+
+    const today = new Date();
+
+    const formattedDate = today.toLocaleDateString('en-PK', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    document.getElementById('todayDate').textContent = formattedDate;
 }
 
-calcBtn.addEventListener('click', calculateCgpa);
 
-// 3. Habit Persistence via localStorage
-let savedHabits = JSON.parse(localStorage.getItem('bscs_habits')) || [false, false, false, false];
-const habitItems = document.querySelectorAll('.habit-item');
+// 2. DASHBOARD WELCOME MESSAGE
 
-function renderHabits() {
-  let completed = 0;
-  savedHabits.forEach((checked, i) => {
-    const cb = document.getElementById('h' + i);
-    cb.checked = checked;
-    habitItems[i].classList.toggle('done', checked);
-    if (checked) completed++;
-  });
-  const pct = Math.round((completed / savedHabits.length) * 100);
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressText').textContent = pct + '% completed today';
+function welcomeMessage() {
+
+    const hour = new Date().getHours();
+
+    let message;
+
+    if (hour < 12) {
+        message = "Good Morning! Start your day with purpose.";
+    }
+    else if (hour < 17) {
+        message = "Good Afternoon! Keep making progress.";
+    }
+    else {
+        message = "Good Evening! Reflect and prepare for tomorrow.";
+    }
+
+    document.querySelector('.welcome p').textContent = message;
 }
 
-habitItems.forEach((item) => {
-  item.addEventListener('click', () => {
-    const index = parseInt(item.getAttribute('data-index'), 10);
-    savedHabits[index] = !savedHabits[index];
-    localStorage.setItem('bscs_habits', JSON.stringify(savedHabits));
-    renderHabits();
-  });
-});
 
-document.getElementById('resetBtn').addEventListener('click', () => {
-  savedHabits = [false, false, false, false];
-  localStorage.setItem('bscs_habits', JSON.stringify(savedHabits));
-  renderHabits();
-});
+// 3. DAILY HABIT TRACKER
 
-// 4. Subject & Assignment List Persistence
-let tasks = JSON.parse(localStorage.getItem('bscs_tasks')) || [
-  { text: 'Object-Oriented Programming (4 Cr) — Review classes & inheritance daily', done: false },
-  { text: 'Database Systems / SQL (4 Cr) — Practice SELECT, JOIN, and normalization', done: false }
+let habits = JSON.parse(
+    localStorage.getItem('command_habits')
+) || [false, false, false, false, false];
+
+const habitNames = [
+    "University Study",
+    "Deen & Worship",
+    "Mindset Development",
+    "Programming Practice",
+    "Personal Independence"
 ];
 
-const taskList = document.getElementById('taskList');
-const taskInput = document.getElementById('taskInput');
-const addTaskBtn = document.getElementById('addTaskBtn');
+function saveHabits() {
 
-function renderTasks() {
-  taskList.innerHTML = '';
-  tasks.forEach((t, idx) => {
-    const row = document.createElement('div');
-    row.className = 'course-row';
-
-    const label = document.createElement('label');
-    label.className = 'course-label' + (t.done ? ' done' : '');
-
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = t.done;
-    checkbox.addEventListener('change', () => {
-      tasks[idx].done = !tasks[idx].done;
-      renderTasks();
-    });
-
-    const span = document.createElement('span');
-    span.textContent = t.text;
-
-    label.appendChild(checkbox);
-    label.appendChild(span);
-
-    const delBtn = document.createElement('button');
-    delBtn.className = 'delete-btn';
-    delBtn.textContent = 'Remove';
-    delBtn.addEventListener('click', () => {
-      tasks.splice(idx, 1);
-      renderTasks();
-    });
-
-    row.appendChild(label);
-    row.appendChild(delBtn);
-    taskList.appendChild(row);
-  });
-  localStorage.setItem('bscs_tasks', JSON.stringify(tasks));
+    localStorage.setItem(
+        'command_habits',
+        JSON.stringify(habits)
+    );
 }
 
-function addTask() {
-  const val = taskInput.value.trim();
-  if (!val) return;
-  tasks.push({ text: val, done: false });
-  taskInput.value = '';
-  renderTasks();
+
+// 4. DISPLAY DAILY PROGRESS
+
+function showProgress() {
+
+    let completed = 0;
+
+    habits.forEach(function(status) {
+        if (status === true) {
+            completed++;
+        }
+    });
+
+    const percentage = Math.round(
+        (completed / habits.length) * 100
+    );
+
+    console.log("Daily Progress: " + percentage + "%");
 }
 
-addTaskBtn.addEventListener('click', addTask);
-taskInput.addEventListener('keypress', (e) => {
-  if (e.key === 'Enter') addTask();
-});
 
-// Initialize on load
-renderHabits();
-renderTasks();
-Use code with caution.
+// 5. DAILY HABIT RESET
+
+function resetHabits() {
+
+    habits = [false, false, false, false, false];
+
+    saveHabits();
+    showProgress();
+
+    alert("Your daily tracker has been reset!");
+}
+
+
+// 6. PERSONAL GOAL TRACKER
+
+let goals = JSON.parse(
+    localStorage.getItem('command_goals')
+) || [];
+
+function addGoal(goalText) {
+
+    if (goalText.trim() === "") {
+        alert("Please enter a goal first.");
+        return;
+    }
+
+    goals.push({
+        title: goalText.trim(),
+        completed: false
+    });
+
+    localStorage.setItem(
+        'command_goals',
+        JSON.stringify(goals)
+    );
+
+    console.log("New Goal Added:", goalText);
+}
+
+
+// 7. INITIALIZE DASHBOARD
+
+displayDate();
+welcomeMessage();
+showProgress();
+
+console.log("Personal Command Center Loaded Successfully!");
